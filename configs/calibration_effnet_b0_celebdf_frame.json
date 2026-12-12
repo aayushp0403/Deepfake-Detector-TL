@@ -1,0 +1,10 @@
+{
+  "model": "effnet_b0_ffpp",
+  "method": "platt on logit(single-frame score)",
+  "a": 0.18672400610376025,
+  "b": 0.2244526069502918,
+  "n_frames": 3180,
+  "n_clips": 200,
+  "prior": "balanced 50/50 Celeb-DF subset",
+  "fit_on": "Celeb-DF v2 official-test subset frames"
+}

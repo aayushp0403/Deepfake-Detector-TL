@@ -4,5 +4,6 @@
   "a": 0.35983748449487707,
   "b": 0.3834267996984134,
   "n_clips": 200,
+  "prior": "balanced 50/50 Celeb-DF subset (not real-world prevalence)",
   "fit_on": "Celeb-DF v2 official-test subset (100 real, 100 fake); valid for similar data only"
 }

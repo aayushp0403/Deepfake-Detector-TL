@@ -52,6 +52,19 @@ $required = @(
     @("requirements.txt", "onnxruntime"),
     @("scripts\eval_zero_shot.py", "dev_threshold"),
     @("scripts\calibrate_uncertain.py", "GroupKFold"),
+    @("src\explain\__init__.py", ""),
+    @("src\explain\gradcam.py", "class GradCAM"),
+    @("src\pipeline\decision.py", "def decide"),
+    @("src\pipeline\analyze.py", "class Analyzer"),
+    @("scripts\check_gradcam.py", "def top_mask"),
+    @("scripts\analyze_media.py", "Analyzer"),
+    @("tests\test_decision.py", "test_bands"),
+    @("tests\test_gradcam.py", "test_gradcam_shape_range"),
+    @("docs\phase3c_calibration.md", "Brier"),
+    @("scripts\check_explainers.py", "def occlusion_maps"),
+    @("scripts\score_celebdf_frames.py", "celebdf_frame_scores"),
+    @("scripts\calibrate_frames.py", "cluster_boot"),
+    @("docs\phase4_explainability.md", "faithfulness"),
     @(".gitignore", "*.onnx")
 )
 foreach ($c in $required) {
@@ -86,6 +99,9 @@ if ($LASTEXITCODE -ne 0) { $fail++ }
 git status -sb
 if ($fail -eq 0) { Write-Host "`nALL CHECKS PASSED - safe to push" -ForegroundColor Green }
 else { Write-Host "`n$fail problem(s) - fix before pushing" -ForegroundColor Red; exit 1 }
+
+
+
 
 
 
