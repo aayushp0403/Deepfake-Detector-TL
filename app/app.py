@@ -13,11 +13,11 @@ ANALYZER = Analyzer()
 LOCK = threading.Lock()          # Grad-CAM hooks keep per-call state: one analysis at a time
 
 STYLE = {
-    "likely_authentic": ("#1b7f3b", "Likely authentic",
-                         "No strong signs of manipulation were found. This is not proof that the media is genuine."),
+    "likely_authentic": ("#4a5568", "No signs found by this model",
+                         "This model found none of the manipulation patterns it was trained on (face swaps from about 2018-2020). It cannot recognise most modern AI-generated video, and compression hides manipulations, so this is NOT evidence that the media is genuine."),
     "uncertain": ("#a15c00", "Uncertain",
                   "The model's evidence is mixed. Treat this as inconclusive."),
-    "likely_manipulated": ("#b3261e", "Likely manipulated",
+    "likely_manipulated": ("#b3261e", "Signs of manipulation",
                            "The model found patterns it associates with manipulated faces. This is not proof."),
 }
 FRIENDLY = {
@@ -36,6 +36,9 @@ party). It is not a forensic tool and must not be used to make decisions about p
 - On a held-out set of Celeb-DF v2 clips it separates fakes from real videos only moderately (AUC 0.77, 95% CI
   0.70-0.83). With the "Uncertain" band, about 38% of those clips are left undecided, and the rest are right about
   78% of the time (95% CI 70-85%). About 1 in 7 genuine videos was still called "likely manipulated".
+- **Modern AI-generated video is mostly out of scope.** The model learned from face-swap and face-reenactment
+  data from about 2018-2020. Newer generators (diffusion, talking-head and avatar tools) often score as clean,
+  with high confidence.
 - **Compression hides fakes.** Re-encoding (JPEG, H.264, WhatsApp-like) cut the share of fakes caught from 67% to
   0-42%, while genuine videos stayed correctly labelled. Re-shared videos may look cleaner than they are.
 - **Blur creates false alarms.** Blurring genuine videos made 21-42% of them look fake.
@@ -62,11 +65,11 @@ def verdict_html(res):
     color, title, sub = STYLE[res.decision.label]
     lo, hi, pos = res.decision.lo * 100, res.decision.hi * 100, res.decision.p_cal * 100
     bar = (f'<div style="margin-top:14px;position:relative;height:14px;border-radius:7px;background:linear-gradient(to right,'
-           f'#1b7f3b 0%,#1b7f3b {lo}%,#a15c00 {lo}%,#a15c00 {hi}%,#b3261e {hi}%,#b3261e 100%)">'
+           f'#4a5568 0%,#4a5568 {lo}%,#a15c00 {lo}%,#a15c00 {hi}%,#b3261e {hi}%,#b3261e 100%)">'
            f'<div style="position:absolute;left:calc({pos}% - 2px);top:-4px;width:4px;height:22px;background:#fff;'
            f'border:1px solid #000"></div></div>'
            f'<div style="display:flex;justify-content:space-between;font-size:.8rem;margin-top:2px">'
-           f'<span>authentic side</span><span>uncertain</span><span>manipulated side</span></div>')
+           f'<span>no signs found</span><span>uncertain</span><span>signs of manipulation</span></div>')
     return card(color, title, sub, bar)
 
 
@@ -75,7 +78,7 @@ def timeline_fig(res):
     lo, hi = res.cutoffs
     fig = Figure(figsize=(7, 3.2))
     ax = fig.subplots()
-    ax.axhspan(0, lo, color="#1b7f3b", alpha=0.12)
+    ax.axhspan(0, lo, color="#4a5568", alpha=0.12)
     ax.axhspan(lo, hi, color="#a15c00", alpha=0.15)
     ax.axhspan(hi, 1, color="#b3261e", alpha=0.12)
     ax.plot(t, s, "o", ms=4, alpha=0.6, label="frame score")
@@ -107,7 +110,7 @@ def run(path):
 
 with gr.Blocks(title="Deepfake detection demo") as demo:
     gr.Markdown("# Deepfake detection demo\nResearch prototype. Upload a short video (up to 60 s) in which one face is "
-                "visible. The result is a **band**, not a probability, and it can be wrong. Please read the limits below.")
+                "visible. The result is a **band**, not a probability, and it can be wrong. It cannot recognise most modern AI-generated video, so a no-signs result is not evidence of authenticity. Please read the limits below.")
     with gr.Row():
         with gr.Column(scale=1):
             inp = gr.File(label="Video or image", file_types=sorted(IMAGE_EXT | VIDEO_EXT))
