@@ -31,6 +31,13 @@ def calibrate(score: float, a: float, b: float) -> float:
     return float(1 / (1 + np.exp(-(a * np.log(s / (1 - s)) + b))))
 
 
+def band_cutoffs(a: float, b: float, lo: float = BAND[0], hi: float = BAND[1]):
+    """Raw clip-score values at which the calibrated score crosses the band edges."""
+    def inv(p):
+        return float(1 / (1 + np.exp(-((np.log(p / (1 - p)) - b) / a))))
+    return inv(lo), inv(hi)
+
+
 def decide(raw_score: float, a: float, b: float, lo: float = BAND[0], hi: float = BAND[1]) -> Decision:
     p = calibrate(raw_score, a, b)
     label = "likely_manipulated" if p >= hi else "likely_authentic" if p <= lo else "uncertain"

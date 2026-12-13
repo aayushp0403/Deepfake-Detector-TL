@@ -11,6 +11,7 @@ imageio-ffmpeg
 onnx
 onnxruntime
 onnxscript
+gradio
 pytest
 # torch / torchvision are installed separately (CPU build):
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu

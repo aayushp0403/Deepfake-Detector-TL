@@ -1,0 +1,7 @@
+{
+  "sharpness_min": 7.544492191217781,
+  "luma_min": 78.7748724489796,
+  "enabled_blur": false,
+  "enabled_dark": false,
+  "derived_from": "5th percentile of clean FF++ dev clips (48 clips); checked on 200 clean Celeb-DF clips"
+}

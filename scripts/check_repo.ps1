@@ -65,6 +65,15 @@ $required = @(
     @("scripts\score_celebdf_frames.py", "celebdf_frame_scores"),
     @("scripts\calibrate_frames.py", "cluster_boot"),
     @("docs\phase4_explainability.md", "faithfulness"),
+    @("src\pipeline\quality.py", "def crop_quality"),
+    @("src\pipeline\decision.py", "def band_cutoffs"),
+    @("src\pipeline\analyze.py", "IMAGE_VERDICT"),
+    @("scripts\calibrate_quality.py", "enabled_blur"),
+    @("app\app.py", "gr.Blocks"),
+    @("tests\test_quality.py", "crop_quality"),
+    @("docs\phase4_image_mode_calibration.md", "NOT ASSESSED"),
+    @("configs\quality_thresholds.json", "sharpness_min"),
+    @("requirements.txt", "gradio"),
     @(".gitignore", "*.onnx")
 )
 foreach ($c in $required) {
@@ -99,6 +108,7 @@ if ($LASTEXITCODE -ne 0) { $fail++ }
 git status -sb
 if ($fail -eq 0) { Write-Host "`nALL CHECKS PASSED - safe to push" -ForegroundColor Green }
 else { Write-Host "`n$fail problem(s) - fix before pushing" -ForegroundColor Red; exit 1 }
+
 
 
 
